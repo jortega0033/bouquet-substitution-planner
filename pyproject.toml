@@ -1,0 +1,7 @@
+[project]
+name = "bouquet-substitution-planner"
+description = "Small florist order and stem substitution planning"
+version = "0.1.0"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = []
