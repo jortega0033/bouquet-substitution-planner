@@ -1,3 +1,3 @@
-"""Planned for BS-02. Compile admissible stem-use vectors."""
+"""Define contracts and compile exact recipes. Planned work for BS-01 (#2)."""
 
-TICKET = "BS-02"
+TICKET = "BS-01"
