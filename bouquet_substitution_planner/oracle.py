@@ -1,3 +1,3 @@
-"""Planned for BS-04. Check small orders independently."""
+"""Build the baseline and exhaustive oracle. Planned work for BS-02 (#3)."""
 
-TICKET = "BS-04"
+TICKET = "BS-02"

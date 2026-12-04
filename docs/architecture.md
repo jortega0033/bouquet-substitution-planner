@@ -1,17 +1,16 @@
 # Architecture
 
-Chrome calls the local HTTP adapter. The adapter serves a fixed set of browser files and translates requests into typed engine calls. The engine accepts plain values. Database transactions belong to the persistence layer. Tests and the future CLI call the same engine directly.
+Compile each allowed role combination into an exact stock-use vector and rational or integer cost. Check positive role totals, allowed kinds and forbidden pairs within a bouquet. Keep the cheapest canonical assignment among recipes with identical vectors. Derive a stable recipe signature including roles, substitutions and exclusions. The engine and independent reference read the same input shapes. Keep their calculations separate. The browser uses the saved revision for inspection and export.
 
-| Path | Ticket | Responsibility |
-| --- | --- | --- |
-| `bouquet_substitution_planner/server.py` | BS-01 | Loopback entry point and static resource allowlist. |
-| `bouquet_substitution_planner/contracts.py` | BS-01 | Define stem stock, roles and options. |
-| `bouquet_substitution_planner/recipes.py` | BS-02 | Compile admissible stem-use vectors. |
-| `bouquet_substitution_planner/allocation.py` | BS-03 | Allocate shared stock across all orders. |
-| `bouquet_substitution_planner/oracle.py` | BS-04 | Check small orders independently. |
-| `bouquet_substitution_planner/browser.py` | BS-05 | Build order and substitution review views. |
-| `bouquet_substitution_planner/verification.py` | BS-06 | Connect offline plan replay and export. |
+| Path | Ticket | Phase | Responsibility |
+| --- | --- | ---: | --- |
+| `bouquet_substitution_planner/contracts.py` | #2 BS-01 | 1 | Define contracts and compile exact recipes. |
+| `bouquet_substitution_planner/recipes.py` | #2 BS-01 | 1 | Define contracts and compile exact recipes. |
+| `bouquet_substitution_planner/allocation.py` | #3 BS-02 | 1 | Build the baseline and exhaustive oracle. |
+| `bouquet_substitution_planner/oracle.py` | #3 BS-02 | 1 | Build the baseline and exhaustive oracle. |
+| `bouquet_substitution_planner/pruning.py` | #4 BS-03 | 1 | Add bounds, symmetry and dominance pruning. |
+| `bouquet_substitution_planner/benchmark.py` | #5 BS-04 | 1 | Verify and time the large generated cases. |
+| `bouquet_substitution_planner/browser.py` | #6 BS-05 | 1 | Build the offline order review. |
+| `bouquet_substitution_planner/verification.py` | #7 BS-06 | 1 | Save, reopen and export checked plans. |
 
-The input module freezes data shapes used by the engine. Tests compute expected results independently. The server calls the engine and uses the same saved revision for inspection and export.
-
-The current entry point starts the server and serves the scaffold page. Each planned module names its implementation ticket. See the [phase 1 plan](PROJECT-PLAN.md) for payload fields and hand-worked cases.
+The scaffold entry point starts a loopback server and serves its static page. The planned modules name their implementation tickets. See the [phase 1 plan](PROJECT-PLAN.md) for the engine contracts and fixture values.
